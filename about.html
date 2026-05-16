@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="scripts/tailwind-config.js"></script>
+<style>
+    .glass-nav { background-color: rgba(19, 19, 19, 0.8); backdrop-filter: blur(32px); }
+    body { background-color: #050505; color: #e5e2e1; }
+    .glass-card {
+      background-color: #050505;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .glass-card:hover {
+      border-color: #ffd400;
+    }
+    .backdrop-blur-32px {
+      backdrop-filter: blur(32px);
+      -webkit-backdrop-filter: blur(32px);
+    }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+</head>
+<body class="font-body-md text-on-background bg-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 glass-nav border-b border-white/10">
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-4" href="home.html">
+<img alt="NanoBana AI Minimalist Logo" class="h-8 w-8 object-contain" src="data:image/png;base64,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"/>
+<span class="font-headline-md text-headline-md font-bold text-primary-container">NanoBana AI</span>
+</a>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="home.html">Home</a>
+<a class="font-label-md text-label-md text-primary-container border-b-2 border-primary-container pb-1" href="about.html">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="prompt.html">Detail</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="library.html">Library</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="submit.html">Submit</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-95 duration-200" data-account data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<main class="pt-24 overflow-x-hidden">
+<!-- Hero Section -->
+<section class="px-margin-mobile md:px-margin-desktop mb-xl">
+<div class="max-w-4xl">
+<h1 class="font-headline-lg text-headline-lg mb-md leading-tight">Architecting the <span class="text-primary-container">Future of Creativity</span> through Artificial Intelligence.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">
+          NanoBana AI is not just a tool; it is a paradigm shift. We are building the infrastructure for the next generation of digital artists and creative engineers.
+        </p>
+</div>
+</section>
+<!-- Content Sections: Alternating Layout -->
+<!-- Section 1: Our Mission (Left) -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl border-t border-white/5">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-xl">
+<div class="md:col-span-6 order-2 md:order-1">
+<div class="flex items-center gap-xs mb-base">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-primary-container tracking-widest uppercase">The Genesis</span>
+</div>
+<h2 class="font-headline-md text-headline-md mb-md">Our Mission</h2>
+<p class="text-on-surface-variant mb-md leading-relaxed">
+            NanoBana AI was founded with a singular purpose: to democratize high-end creative execution. We believe that complexity should never be a barrier to imagination. Our laboratory focuses on developing <span class="text-primary-container">precise generative models</span> that understand the nuances of minimalist design and structural harmony.
+          </p>
+<p class="text-on-surface-variant leading-relaxed">
+            By stripping away the noise of traditional software, we empower creators to focus on the core intent of their vision, leaving the technical precision to our neural frameworks.
+          </p>
+</div>
+<div class="md:col-span-6 order-1 md:order-2">
+<div class="glass-card aspect-square rounded-xl overflow-hidden relative group">
+<img alt="Abstract Mission Illustration" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500" data-alt="A clean, minimalist 3D illustration of a solid yellow sphere floating above a perfectly smooth black plane. Sharp geometric shadows define the depth of the space. The composition is stark and professional, avoiding any gradients or complex textures. The lighting is cold and clinical, highlighting the surgical precision of the AI-driven creative process within a dark laboratory aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVZvdjmblxqiRAkvxwchn-_6K_vgbmaPgHoDtFVAYvIIv8sltdegDfqCkULCq7PJ7JbIT4Mtr6_3JTDlxJYPN3ds_00HV0k_PC5j9N-24yjwgVkIc7Qy8zWflbn6-fFskaO5sP0HxL-VgqxlQ9cthN6lDR8cVIxTW_PILEB8CYJwHVBVcXu_OVvdvdcQ8OVxMpGXL46tBXOy-gERVbhYj4F-F_9Yn8fHQM-Hk_9Vff3PzCUYLsO4budj2w_DBN80CdOlNUz_ooMwmL"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-40"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: The Community (Right) -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl bg-surface-container-low/30">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-xl">
+<div class="md:col-span-6">
+<div class="glass-card aspect-square rounded-xl overflow-hidden relative group">
+<img alt="Community Illustration" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist 3D grid of floating black cubes, with one cube in the center glowing in a vibrant solid yellow. The scene represents a network or community where individual brilliance is highlighted. The style is strictly minimalist with high contrast, using solid black and yellow tones. There are no gradients, just clean lines and matte surfaces against a deep obsidian background, reflecting a sophisticated tech-forward audience." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqZo9mc0UfV6a3G6Qm0lyddwuhQBys_xPjLQbO6dxCc4nXQxm1tSq96Ek76oJN9IYoQ7RIVUWtT3nNaIGbVwCHJrp3j7RcqsI3Ss8i4G5HM7c1B2nR8ANuYC2RYT81h8yjfp3edjkmKQXLEKobBQYYS7YG_FZN6PCJr8BAsWVk2g-VUAnNt8olSC28PrC7MKEhjo3do3MzN4l1t1oQXu73ULSAo_txe_9HxsJSqJNyYv3mRPPn9-TdcFJ-oOvnalq27QKF3eeothp0"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-40"></div>
+</div>
+</div>
+<div class="md:col-span-6">
+<div class="flex items-center gap-xs mb-base">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-primary-container tracking-widest uppercase">The Synergy</span>
+</div>
+<h2 class="font-headline-md text-headline-md mb-md">The Community</h2>
+<p class="text-on-surface-variant mb-md leading-relaxed">
+            NanoBana thrives on the collective intelligence of its users. Our community is a curated network of <span class="text-primary-container">innovators, developers, and visionaries</span> who push the boundaries of what our AI can achieve. 
+          </p>
+<div class="grid grid-cols-2 gap-md mt-md">
+<div>
+<div class="text-primary-container font-headline-sm text-headline-sm mb-xs">50K+</div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">Active Creators</div>
+</div>
+<div>
+<div class="text-primary-container font-headline-sm text-headline-sm mb-xs">12M+</div>
+<div class="font-label-sm text-label-sm uppercase text-on-surface-variant">Synthesized Assets</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Future Vision (Left) -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl border-b border-white/5">
+<div class="grid grid-cols-1 md:grid-cols-12 items-center gap-xl">
+<div class="md:col-span-6 order-2 md:order-1">
+<div class="flex items-center gap-xs mb-base">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+<span class="font-label-md text-label-md text-primary-container tracking-widest uppercase">Beyond Horizon</span>
+</div>
+<h2 class="font-headline-md text-headline-md mb-md">Future Vision</h2>
+<p class="text-on-surface-variant mb-md leading-relaxed">
+            Our roadmap extends beyond static imagery. We are currently training models for <span class="text-primary-container">dynamic responsive environments</span> and interactive 3D synthesis. The future of NanoBana AI is an ecosystem where the line between code and art is entirely invisible.
+          </p>
+<button type="button" class="mt-md px-lg py-sm bg-primary-container text-background font-label-md text-label-md transition-all hover:brightness-110" data-nav="view-roadmap">
+            VIEW ROADMAP
+          </button>
+</div>
+<div class="md:col-span-6 order-1 md:order-2">
+<div class="glass-card aspect-square rounded-xl overflow-hidden relative group">
+<img alt="Future Vision Illustration" class="w-full h-full object-cover opacity-60 group-hover:scale-105 transition-transform duration-500" data-alt="A minimalist 3D rendering of a staircase built from floating glass planks leading toward a solid yellow light source. The lighting is sharp and clinical, emphasizing the forward momentum and clarity of vision. The background is a void of solid deep black, highlighting the stark contrast of the yellow goal. Every element is rendered with geometric perfection and matte finishes, adhering to a premium glassmorphism aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBq72Xiikv7MIrmO9cy_hmckCzCpX4DSXj1cnIX5-kGkc5-iMbE6oa_4-teYeQ2u4WhL8jd4rhzEcqpP8lYTLI3W50sLjyz1mTVp51Z7A7EfsEZSKfT9XIvmkD6EIRKHiK5L645xDxCHrd2Hl8TBBl4LiGZdbGrcjhLI5QLpyRAbz9UDJKL9RuEHK8nrLTV1bPoV8oIjnde0hqqB0q3GbV0WyylPrTIk7TQJpwL7MmMuiQPNZ5Gfi4ovhd5NaV2s4jBnO7sKCxQmX63"/>
+<div class="absolute inset-0 bg-gradient-to-t from-background to-transparent opacity-40"></div>
+</div>
+</div>
+</div>
+</section>
+<!-- Team/Values Bento Grid -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl">
+<h2 class="font-headline-md text-headline-md mb-xl text-center">Core Principles</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<!-- Card 1 -->
+<div class="glass-card p-md rounded-xl border-t-2 border-t-primary-container">
+<span class="material-symbols-outlined text-primary-container mb-md text-4xl" data-icon="precision_manufacturing">precision_manufacturing</span>
+<h3 class="font-headline-sm text-headline-sm mb-sm text-white">Precision</h3>
+<p class="text-on-surface-variant text-sm">Every pixel and vector is calculated with mathematical rigor, ensuring zero-defect output for professional standards.</p>
+</div>
+<!-- Card 2 -->
+<div class="glass-card p-md rounded-xl">
+<span class="material-symbols-outlined text-primary-container mb-md text-4xl" data-icon="bolt">bolt</span>
+<h3 class="font-headline-sm text-headline-sm mb-sm text-white">Velocity</h3>
+<p class="text-on-surface-variant text-sm">We value time as the ultimate currency. Our neural engines are optimized for near-instantaneous feedback loops.</p>
+</div>
+<!-- Card 3 -->
+<div class="glass-card p-md rounded-xl">
+<span class="material-symbols-outlined text-primary-container mb-md text-4xl" data-icon="security">security</span>
+<h3 class="font-headline-sm text-headline-sm mb-sm text-white">Integrity</h3>
+<p class="text-on-surface-variant text-sm">Ethical AI development is at our core. We ensure all training data and outputs respect the sovereignty of creators.</p>
+</div>
+</div>
+</section>
+<!-- CTA Section -->
+<section class="px-margin-mobile md:px-margin-desktop py-xl mb-xl">
+<div class="bg-primary-container p-xl text-background rounded-none flex flex-col md:flex-row justify-between items-center gap-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg mb-base">Start Creating.</h2>
+<p class="font-body-lg text-body-lg font-medium">Experience the precision of NanoBana AI today.</p>
+</div>
+<div class="flex gap-md">
+<button type="button" class="px-xl py-sm bg-background text-primary-container font-label-md text-label-md border border-background hover:bg-transparent hover:text-background transition-all" data-nav="get-started">GET STARTED</button>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-background border-t border-white/10 flex flex-col md:flex-row justify-between items-center px-margin-desktop py-lg">
+
+  <!-- Brand -->
+  <div class="flex flex-col gap-xs mb-md md:mb-0">
+    <span class="font-headline-sm text-headline-sm font-bold text-primary-container">
+      NanoBana AI
+    </span>
+    <p class="font-label-sm text-label-sm text-on-surface-variant">
+      © 2026 NanoBana AI Creativity
+    </p>
+  </div>
+
+  <!-- Navigation Links -->
+  <div class="flex flex-wrap justify-center gap-lg">
+    <a href="/" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+      Home
+    </a>
+    <a href="/about" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+      About
+    </a>
+    <a href="/detail" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+      Detail
+    </a>
+    <a href="/library" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+      Library
+    </a>
+    <a href="/submit" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+      Submit
+    </a>
+  </div>
+
+  <!-- Social Media -->
+  <div class="flex gap-md mt-md md:mt-0">
+
+    <a href="https://instagram.com" target="_blank"
+      class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary-container transition-colors">
+      <span class="material-symbols-outlined text-sm">photo_camera</span>
+    </a>
+
+    <a href="https://linkedin.com" target="_blank"
+      class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary-container transition-colors">
+      <span class="material-symbols-outlined text-sm">business_center</span>
+    </a>
+
+    <a href="https://github.com" target="_blank"
+      class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary-container transition-colors">
+      <span class="material-symbols-outlined text-sm">code</span>
+    </a>
+
+  </div>
+
+</footer>
+<script src="scripts/app.js"></script>
+</body></html>

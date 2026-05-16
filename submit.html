@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="scripts/tailwind-config.js"></script>
+<style>
+    .glass-nav { background-color: rgba(19, 19, 19, 0.8); backdrop-filter: blur(32px); }
+        body { background-color: #050505; color: #e5e2e1; }
+        .backdrop-blur-32px {
+            backdrop-filter: blur(32px);
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+    </style>
+</head>
+<body class="font-body-md text-on-background bg-background selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="fixed top-0 w-full z-50 flex justify-between items-center px-margin-desktop py-4 glass-nav border-b border-white/10">
+<div class="flex items-center gap-4">
+<a class="flex items-center gap-4" href="home.html">
+<img alt="NanoBana AI Minimalist Logo" class="h-8 w-8 object-contain" src="data:image/png;base64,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"/>
+<span class="font-headline-md text-headline-md font-bold text-primary-container">NanoBana AI</span>
+</a>
+</div>
+<div class="hidden md:flex items-center gap-xl">
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="home.html">Home</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="about.html">About</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="prompt.html">Detail</a>
+<a class="font-label-md text-label-md text-on-surface-variant hover:text-primary-container transition-all duration-300" href="library.html">Library</a>
+<a class="font-label-md text-label-md text-primary-container border-b-2 border-primary-container pb-1" href="submit.html">Submit</a>
+</div>
+<div class="flex items-center gap-md">
+<span class="material-symbols-outlined text-primary-container cursor-pointer hover:scale-95 duration-200" data-account data-icon="account_circle">account_circle</span>
+</div>
+</nav>
+<!-- Main Content Canvas -->
+<main class="pt-24 overflow-x-hidden">
+<div class="max-w-3xl mx-auto">
+<!-- Header Section -->
+<section class="mb-lg">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg mb-base text-left">Contribute to the Future of AI</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl">
+                    Share your most effective prompts with the community. Your expertise helps refine the global intelligence layer and inspires new creative frontiers.
+                </p>
+</section>
+<!-- Submit Form Section -->
+<section class="bg-surface-container-lowest border border-white/10 rounded-lg p-md md:p-lg">
+<form class="space-y-gutter" data-submit-form>
+<!-- Prompt Title -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Prompt Title</label>
+<input name="title" class="bg-surface border border-white/20 px-md py-sm text-on-surface rounded-none focus:border-primary-container focus:ring-0 placeholder:text-on-surface-variant/30 font-body-md" placeholder="e.g., Hyper-Realistic Architecture Render" type="text" required/>
+</div>
+<!-- Category Selection -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Category</label>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-base" data-category-picker>
+<button class="border border-primary-container bg-primary-container/10 text-primary-container py-base font-label-md text-label-md flex items-center justify-center gap-xs" type="button" data-category-value="Visual Arts">
+<span class="w-2 h-2 rounded-full bg-primary-container"></span>
+                                Visual Arts
+                            </button>
+<button class="border border-white/20 text-on-surface-variant hover:border-primary-container hover:text-primary-container py-base font-label-md text-label-md transition-colors" type="button" data-category-value="Coding">Coding</button>
+<button class="border border-white/20 text-on-surface-variant hover:border-primary-container hover:text-primary-container py-base font-label-md text-label-md transition-colors" type="button" data-category-value="Copywriting">Copywriting</button>
+<button class="border border-white/20 text-on-surface-variant hover:border-primary-container hover:text-primary-container py-base font-label-md text-label-md transition-colors" type="button" data-category-value="Analysis">Analysis</button>
+</div>
+</div>
+<!-- Prompt Content -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Prompt Content</label>
+<textarea name="content" class="bg-surface border border-white/20 px-md py-md text-on-surface rounded-none focus:border-primary-container focus:ring-0 placeholder:text-on-surface-variant/30 font-body-md resize-none" placeholder="Paste your engineered prompt here..." rows="8" required></textarea>
+</div>
+<!-- Tag List -->
+<div class="flex flex-col gap-xs">
+<label class="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">Tags</label>
+<div class="flex flex-wrap gap-base items-center" data-tags-container>
+<div class="px-sm py-xs border border-white/40 flex items-center gap-xs rounded-full" data-tag="midjourney">
+<span class="font-label-sm text-label-sm text-on-surface">midjourney</span>
+<span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error transition-colors" data-remove-tag>close</span>
+</div>
+<div class="px-sm py-xs border border-white/40 flex items-center gap-xs rounded-full" data-tag="photorealism">
+<span class="font-label-sm text-label-sm text-on-surface">photorealism</span>
+<span class="material-symbols-outlined text-[14px] cursor-pointer hover:text-error transition-colors" data-remove-tag>close</span>
+</div>
+<input class="bg-transparent border-none focus:ring-0 text-label-sm text-on-surface p-0 w-24" data-tag-input placeholder="Add tag..." type="text"/>
+</div>
+</div>
+<!-- Visibility Toggle (Extra Component) -->
+<div class="flex items-center gap-base pt-sm border-t border-white/10">
+<div class="w-10 h-5 bg-primary-container rounded-full relative flex items-center cursor-pointer" data-visibility-toggle role="button" tabindex="0">
+<div class="absolute right-1 w-3 h-3 bg-on-primary rounded-full" data-toggle-knob></div>
+</div>
+<span class="font-label-md text-label-md text-on-surface">Publicly share on Library</span>
+</div>
+<!-- Submit Button -->
+<button class="w-full bg-primary-container text-on-primary py-md font-headline-sm text-headline-sm hover:bg-primary transition-all duration-300 mt-md" type="submit">
+                        Share Prompt
+                    </button>
+</form>
+</section>
+<!-- Form Guidelines/Sidebar Alternative -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter mt-lg">
+<div class="p-md border-l-2 border-primary-container bg-surface-container-low">
+<h3 class="font-label-md text-label-md text-primary-container mb-xs uppercase">Pro Tip: Structure</h3>
+<p class="font-body-md text-on-surface-variant text-sm">Clear instructions and defined variables (like [subject]) help others reuse your prompts effectively across different AI models.</p>
+</div>
+<div class="p-md border-l-2 border-white/20 bg-surface-container-low">
+<h3 class="font-label-md text-label-md text-on-surface mb-xs uppercase">Rewards</h3>
+<p class="font-body-md text-on-surface-variant text-sm">Top contributors earn premium credits and custom profile badges. High-impact prompts are featured in our weekly digest.</p>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full bottom-0 bg-background border-t border-white/10 flex flex-col md:flex-row justify-between items-center px-margin-desktop py-lg">
+
+    <!-- Brand -->
+    <div class="flex flex-col gap-xs mb-md md:mb-0">
+      <span class="font-headline-sm text-headline-sm font-bold text-primary-container">
+        NanoBana AI
+      </span>
+      <p class="font-label-sm text-label-sm text-on-surface-variant">
+        © 2026 NanoBana AI Creativity
+      </p>
+    </div>
+  
+    <!-- Navigation Links -->
+    <div class="flex flex-wrap justify-center gap-lg">
+      <a href="/" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+        Home
+      </a>
+      <a href="/about" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+        About
+      </a>
+      <a href="/detail" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+        Detail
+      </a>
+      <a href="/library" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+        Library
+      </a>
+      <a href="/submit" class="font-label-sm text-label-sm text-on-surface-variant hover:text-primary-container transition-colors opacity-80 hover:opacity-100">
+        Submit
+      </a>
+    </div>
+  
+    <!-- Social Media -->
+    <div class="flex gap-md mt-md md:mt-0">
+  
+      <a href="https://instagram.com" target="_blank"
+        class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary-container transition-colors">
+        <span class="material-symbols-outlined text-sm">photo_camera</span>
+      </a>
+  
+      <a href="https://linkedin.com" target="_blank"
+        class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary-container transition-colors">
+        <span class="material-symbols-outlined text-sm">business_center</span>
+      </a>
+  
+      <a href="https://github.com" target="_blank"
+        class="w-8 h-8 rounded-full border border-white/10 flex items-center justify-center hover:border-primary-container transition-colors">
+        <span class="material-symbols-outlined text-sm">code</span>
+      </a>
+  
+    </div>
+  
+  </footer>
+<script src="scripts/app.js"></script>
+</body></html>
